@@ -20,8 +20,6 @@ A common invoice-processing pattern reads invoices from Gmail (gmail plugin) and
 writes them to Sheets (this plugin). This requires a BYO client whose granted
 scopes cover Gmail + Sheets (the first-party client does not include Gmail):
 
-```
-getMessages({ query: "subject:invoice newer_than:7d" })   // gmail plugin
-  → evalStructured(emailBody, invoiceSchema)
-  → appendToSheet(spreadsheetId, range, rows)            // google-sheets plugin
-```
+1. Find recent messages with “invoice” in the subject using Gmail.
+2. Extract the invoice fields you need with the LLM plugin.
+3. Check the column order and append the reviewed rows to your sheet.

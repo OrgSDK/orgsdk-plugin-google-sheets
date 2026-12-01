@@ -37,7 +37,12 @@ are required independently of installing this package.
 ## Example action
 
 ```typescript
-return await googleSheets.getSheetData({ spreadsheetId: "your-spreadsheet-id", range: "Sheet1!A1:D20" });
+// Replace the ID with the one in your spreadsheet URL.
+// Read the first twenty rows from columns A through D on Sheet1.
+return await googleSheets.getSheetData({
+  spreadsheetId: "your-spreadsheet-id",
+  range: "Sheet1!A1:D20",
+});
 ```
 
 Use named argument objects. Exact parameters and return types are in the release catalogue and the project tool contract.
