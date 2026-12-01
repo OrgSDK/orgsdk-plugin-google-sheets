@@ -1,7 +1,7 @@
 {
 	"$schema": "https://orgsdk.ai/schemas/plugin-manifest.v1.json",
 	"name": "google-sheets",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"description": "Read and update Google Sheets using your own Google OAuth application. The OrgSDK host manages consent and refresh.",
 	"entry": "index.ts",
 	"auth": {

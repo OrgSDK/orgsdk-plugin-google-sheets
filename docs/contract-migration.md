@@ -89,7 +89,11 @@ property 'redirectUri'").
 The correction is a repo-local `overrides` entry in `package.json`:
 
 ```json
-"overrides": { "google-auth-library": "10.9.0" }
+{
+  "overrides": {
+    "google-auth-library": "10.9.0"
+  }
+}
 ```
 
 This forces Bun to install a **single** `google-auth-library@10.9.0`, so both

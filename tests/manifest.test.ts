@@ -15,9 +15,9 @@ describe("manifest", () => {
 		expect(m.name).toBe("google-sheets");
 	});
 
-	it("has the bumped version 1.0.5", async () => {
+	it("has the bumped version 1.0.6", async () => {
 		const m = await readManifest();
-		expect(m.version).toBe("1.0.5");
+		expect(m.version).toBe("1.0.6");
 	});
 
 	it("declares the canonical $schema", async () => {

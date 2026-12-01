@@ -151,11 +151,23 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Append a single row",
-					code: 'await googleSheets.appendToSheet(\n  "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms",\n  "Sheet1!A:D",\n  [["Acme Corp", 150, "USD", "2026-03-15"]]\n);',
+					code: `// Replace the ID with your test spreadsheet ID. Each pair fills one row.
+return await googleSheets.appendToSheet({
+  spreadsheetId: "your-spreadsheet-id",
+  range: "Sheet1!A:B",
+  rows: [["Paper", 32]],
+  valueInputOption: "RAW",
+});`,
 				},
 				{
 					title: "Append multiple rows",
-					code: 'const rows = invoices.map(inv => [\n  inv.provider,\n  inv.amount,\n  inv.currency,\n  new Date().toISOString().split("T")[0],\n]);\nawait googleSheets.appendToSheet(SPREADSHEET_ID, "Expenses!A:D", rows);',
+					code: `// Replace the ID with your test spreadsheet ID. Each pair fills one row.
+return await googleSheets.appendToSheet({
+  spreadsheetId: "your-spreadsheet-id",
+  range: "Sheet1!A:B",
+  rows: [["Paper", 32], ["Ink", 18]],
+  valueInputOption: "RAW",
+});`,
 					description: "Batch append from processed data",
 				},
 			],
